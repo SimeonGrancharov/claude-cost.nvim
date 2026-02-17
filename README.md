@@ -1,0 +1,98 @@
+# claude-cost.nvim
+
+Neovim plugin to track Claude Code spending across your org — statusline component + leaderboard modal.
+
+## Features
+
+- **Statusline component** — shows your current month spend and rank (e.g. `$206.47 (2)`)
+- **Leaderboard modal** — floating window with full org spending breakdown via `:ClaudeCost`
+- Async polling with configurable interval
+- Logs to `stdpath("log")/claude_cost.log`
+
+## Requirements
+
+- Neovim >= 0.10
+- `curl` in PATH
+- A `~/.claude_cost_config` JSON file with your credentials:
+
+```json
+{
+  "session_key": "sk-ant-...",
+  "org_uuid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "user_email": "you@company.com"
+}
+```
+
+To get these values, open [platform.claude.com](https://platform.claude.com), inspect the network tab for any API call, and grab the `sessionKey` cookie and the `organization_uuid` from request parameters.
+
+## Installation
+
+### [lazy.nvim](https://github.com/folke/lazy.nvim)
+
+```lua
+{
+  "SimeonGrancharov/claude-cost.nvim",
+  config = function()
+    require("claude-cost").setup()
+  end,
+}
+```
+
+## Configuration
+
+```lua
+require("claude-cost").setup({
+  poll_interval_ms = 5 * 60 * 1000,       -- default: 5 minutes
+  config_path = "~/.claude_cost_config",   -- credentials file path
+})
+```
+
+## Usage
+
+### Lualine component
+
+```lua
+lualine_x = {
+  { function() return require("claude-cost").lualine() end },
+}
+```
+
+### Leaderboard modal
+
+```vim
+:ClaudeCost
+```
+
+Or via keymap:
+
+```lua
+vim.keymap.set("n", "<leader>cc", function()
+  require("claude-cost").show()
+end)
+```
+
+### Force refresh
+
+```lua
+require("claude-cost").refresh()
+```
+
+### Check log file
+
+```lua
+:lua print(require("claude-cost").log_path())
+```
+
+## API
+
+| Function | Description |
+|---|---|
+| `require("claude-cost").setup(opts)` | Start polling with options |
+| `require("claude-cost").lualine()` | Returns display string for statusline |
+| `require("claude-cost").show()` | Open the leaderboard floating window |
+| `require("claude-cost").refresh()` | Force re-fetch data |
+| `require("claude-cost").log_path()` | Returns path to the log file |
+
+## License
+
+MIT
