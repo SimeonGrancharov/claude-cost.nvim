@@ -13,17 +13,17 @@ Neovim plugin to track Claude Code spending across your org — statusline compo
 
 - Neovim >= 0.10
 - `curl` in PATH
+- An Anthropic Admin API key (created in Console → Settings → Admin Keys)
 - A `~/.claude_cost_config` JSON file with your credentials:
 
 ```json
 {
-  "session_key": "sk-ant-...",
-  "org_uuid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "admin_api_key": "sk-ant-admin-...",
   "user_email": "you@company.com"
 }
 ```
 
-To get these values, open [platform.claude.com](https://platform.claude.com), inspect the network tab for any API call, and grab the `sessionKey` cookie and the `organization_uuid` from request parameters.
+To create an Admin API key, go to [console.anthropic.com](https://console.anthropic.com) → Settings → Admin Keys. Admin API keys don't expire, so you won't need to rotate them regularly.
 
 ## Installation
 
